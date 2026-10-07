@@ -1219,3 +1219,36 @@ body {
   width: 100%;
   max-width: 260px;
 }
+
+
+/* ── Challenge mode ─────────────────────────────────────────── */
+.cat-btn--challenge {
+  border-left-color: var(--gold);
+  background: linear-gradient(90deg, var(--gold-dim), var(--bg-card));
+  border-color: var(--gold-border);
+}
+.cat-btn--challenge:hover { box-shadow: 0 0 24px rgba(201,148,26,0.14); }
+.cat-btn--challenge .cat-name { color: var(--gold-light); }
+.ch-badge-hidden { color: var(--text-muted); border-color: var(--border-light); background: transparent; }
+
+.ch-result {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 0.9rem; padding: 2rem 1rem 3rem;
+  max-width: 480px; margin: 0 auto;
+}
+.ch-kicker { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+.ch-score { font-family: 'Cinzel', serif; font-size: 5rem; line-height: 1; font-weight: 700; }
+.ch-score--good { color: var(--correct); } .ch-score--mid { color: var(--gold-light); } .ch-score--low { color: var(--wrong); }
+.ch-sub { font-size: 1.05rem; color: var(--text); }
+.ch-best { font-size: 0.85rem; color: var(--gold-light); }
+.ch-cats { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin: 0.4rem 0; }
+.ch-cat strong { margin-left: 0.35rem; }
+.ch-review {
+  list-style: none; width: 100%; text-align: left;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+}
+.ch-review li { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: 0.6rem; padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.ch-review li:last-child { border-bottom: 0; }
+.ch-ok .ch-mark { color: var(--correct); } .ch-miss .ch-mark { color: var(--wrong); }
+.ch-what { color: var(--text); } .ch-san { color: var(--text-muted); font-variant-numeric: tabular-nums; }

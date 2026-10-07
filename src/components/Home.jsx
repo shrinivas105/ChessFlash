@@ -25,6 +25,7 @@ const CATEGORIES = [
 ]
 
 function Home({
+  onChallenge,
   onSelectCategory,
   onAddCard,
   onDownload,
@@ -46,7 +47,22 @@ function Home({
       </header>
 
       <main className="categories">
-        <p className="pick-label">Choose a category to begin</p>
+        {/* ── Challenge ── */}
+        <button
+          className={`cat-btn cat-btn--challenge${totalCards === 0 ? ' cat-btn--empty' : ''}`}
+          onClick={() => totalCards > 0 && onChallenge()}
+          aria-label="Start a 10 card challenge"
+          aria-disabled={totalCards === 0}
+        >
+          <span className="cat-icon">⚡</span>
+          <div className="cat-text">
+            <span className="cat-name">Challenge</span>
+            <span className="cat-desc">{Math.min(10, totalCards)} random cards from all 3 categories · see your score</span>
+          </div>
+          <span className="cat-arrow">→</span>
+        </button>
+
+        <p className="pick-label">Or choose a category</p>
 
         {/* ── Category buttons ── */}
         {CATEGORIES.map((cat) => {

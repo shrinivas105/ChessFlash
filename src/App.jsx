@@ -4,6 +4,7 @@ import { Chess } from 'chess.js'
 import Home from './components/Home'
 import Flashcard from './components/Flashcard'
 import AddFlashcard from './components/AddFlashcard'
+import Challenge from './components/Challenge'
 
 // ── localStorage ──────────────────────────────────────────────────────────────
 const LS_KEY = 'chessflash_cards'
@@ -173,6 +174,7 @@ function App() {
   // ── Navigation ────────────────────────────────────────────────────────────
   const handleSelectCategory = (cat) => { setCategory(cat); setScreen('flashcard') }
   const handleGoHome         = ()    => { setScreen('home'); setCategory(null) }
+  const handleChallenge      = ()    => setScreen('challenge')
 
   const filteredCards    = cards.filter(c => c.category?.toLowerCase() === category)
   const countByCategory  = (cat) => cards.filter(c => c.category?.toLowerCase() === cat).length
@@ -183,6 +185,7 @@ function App() {
 
       {screen === 'home' && (
         <Home
+          onChallenge={handleChallenge}
           onSelectCategory={handleSelectCategory}
           onAddCard={() => setShowAddModal(true)}
           onDownload={handleDownload}
@@ -196,6 +199,10 @@ function App() {
 
       {screen === 'flashcard' && (
         <Flashcard category={category} flashcards={filteredCards} onGoHome={handleGoHome} />
+      )}
+
+      {screen === 'challenge' && (
+        <Challenge cards={cards} onGoHome={handleGoHome} />
       )}
 
       {showAddModal && (
